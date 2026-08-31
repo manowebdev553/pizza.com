@@ -1,0 +1,569 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Crust & Cheese | Pizza Restaurant</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#fffaf5;
+    color:#292929;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:#ffffffee;
+    backdrop-filter:blur(10px);
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 15px #00000012;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#d93620;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    margin-left:25px;
+    font-weight:600;
+}
+
+nav a:hover{
+    color:#d93620;
+}
+
+.hero{
+    min-height:100vh;
+    padding:130px 7% 70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    background:linear-gradient(135deg,#fff7ed,#ffe8d2);
+}
+
+.hero-text{
+    max-width:600px;
+}
+
+.hero-text h1{
+    font-size:58px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-text h1 span{
+    color:#d93620;
+}
+
+.hero-text p{
+    font-size:18px;
+    line-height:1.7;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    background:#d93620;
+    color:white;
+    padding:14px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-right:10px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    background:#b92817;
+}
+
+.btn.light{
+    background:white;
+    color:#d93620;
+    border:2px solid #d93620;
+}
+
+.hero-img{
+    width:430px;
+    height:430px;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:0 20px 40px #00000025;
+}
+
+section{
+    padding:90px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-title h2{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#777;
+}
+
+.about{
+    display:flex;
+    align-items:center;
+    gap:60px;
+}
+
+.about img{
+    width:45%;
+    border-radius:20px;
+}
+
+.about-text{
+    flex:1;
+}
+
+.about-text h2{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    color:#666;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+.menu{
+    background:#fff2e6;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 25px #00000010;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:8px;
+}
+
+.card-content p{
+    color:#777;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.price{
+    display:block;
+    color:#d93620;
+    font-size:20px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.offers{
+    background:#d93620;
+    color:white;
+    text-align:center;
+}
+
+.offer-box{
+    max-width:700px;
+    margin:auto;
+}
+
+.offer-box h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.offer-box p{
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+.offer-box .btn{
+    background:white;
+    color:#d93620;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.gallery-grid img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.gallery-grid img:hover{
+    transform:scale(1.04);
+}
+
+.contact{
+    background:#fff2e6;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 8px 25px #00000010;
+}
+
+.contact-box h3{
+    margin-bottom:20px;
+    color:#d93620;
+}
+
+.contact-box p{
+    margin:12px 0;
+    color:#666;
+}
+
+.whatsapp{
+    display:inline-block;
+    margin-top:15px;
+    background:#25d366;
+    color:white;
+    padding:13px 22px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.map{
+    width:100%;
+    height:300px;
+    border:0;
+    border-radius:20px;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+}
+
+footer p{
+    color:#aaa;
+    margin-top:10px;
+}
+
+@media(max-width:900px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-img{
+        width:330px;
+        height:330px;
+    }
+
+    .about{
+        flex-direction:column;
+    }
+
+    .about img{
+        width:100%;
+    }
+
+    .menu-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    header{
+        padding:15px 5%;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .hero-text h1{
+        font-size:40px;
+    }
+
+    section{
+        padding:65px 5%;
+    }
+
+    .menu-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍕 Crust & Cheese</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#offers">Offers</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <h1>Fresh Pizza,<br><span>Made With Love.</span> 🍕</h1>
+
+        <p>
+            Delicious handcrafted pizzas made with fresh ingredients,
+            crispy crust and our signature cheese.
+        </p>
+
+        <a href="#menu" class="btn">View Menu</a>
+        <a href="https://wa.me/923001234567" class="btn light">Order Now</a>
+    </div>
+
+    <img class="hero-img"
+    src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"
+    alt="Delicious Pizza">
+
+</section>
+
+
+<section id="about">
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=80"
+        alt="Pizza Restaurant">
+
+        <div class="about-text">
+            <h2>Our Story</h2>
+
+            <p>
+                At Crust & Cheese, we believe great pizza starts with
+                fresh ingredients and a lot of passion.
+            </p>
+
+            <p>
+                From our crispy handmade crust to our delicious toppings,
+                every pizza is prepared fresh for you.
+            </p>
+
+            <a href="#contact" class="btn">Visit Us</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="menu" id="menu">
+
+    <div class="section-title">
+        <h2>Our Popular Menu</h2>
+        <p>Choose your favorite pizza 🍕</p>
+    </div>
+
+    <div class="menu-grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80">
+            <div class="card-content">
+                <h3>Pepperoni Classic</h3>
+                <p>Classic tomato sauce, mozzarella and delicious pepperoni.</p>
+                <span class="price">Rs. 1,499</span>
+                <a href="https://wa.me/923001234567" class="btn">Order</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80">
+            <div class="card-content">
+                <h3>Cheese Lover</h3>
+                <p>Extra cheesy pizza made for true cheese lovers.</p>
+                <span class="price">Rs. 1,399</span>
+                <a href="https://wa.me/923001234567" class="btn">Order</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=700&q=80">
+            <div class="card-content">
+                <h3>BBQ Chicken</h3>
+                <p>Smoky BBQ sauce, grilled chicken and mozzarella.</p>
+                <span class="price">Rs. 1,699</span>
+                <a href="https://wa.me/923001234567" class="btn">Order</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="offers" id="offers">
+
+    <div class="offer-box">
+
+        <h2>Weekend Special 🍕</h2>
+
+        <p>
+            Get 2 Large Pizzas + 1.5L Drink for only
+            <strong>Rs. 2,999</strong>
+        </p>
+
+        <a href="https://wa.me/923001234567" class="btn">
+            Order This Deal
+        </a>
+
+    </div>
+
+</section>
+
+
+<section id="gallery">
+
+    <div class="section-title">
+        <h2>Food Gallery</h2>
+        <p>A little taste of what we make.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80">
+
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80">
+
+        <img src="https://images.unsplash.com/photo-1593560708920-61dd98c8c9d4?auto=format&fit=crop&w=700&q=80">
+
+        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80">
+
+    </div>
+
+</section>
+
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Get In Touch</h2>
+        <p>We would love to serve you!</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-box">
+
+            <h3>Contact Information</h3>
+
+            <p>📍 Main Food Street, Sialkot, Pakistan</p>
+            <p>📞 +92 300 1234567</p>
+            <p>🕐 Mon - Sun: 12:00 PM - 12:00 AM</p>
+
+            <a href="https://wa.me/923001234567"
+            class="whatsapp">
+                💬 Order on WhatsApp
+            </a>
+
+        </div>
+
+        <div>
+            <iframe
+            class="map"
+            src="https://www.google.com/maps?q=Sialkot,Pakistan&output=embed">
+            </iframe>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <h2>🍕 Crust & Cheese</h2>
+
+    <p>
+        Fresh pizza. Fresh ingredients. Fresh happiness.
+    </p>
+
+    <p>© 2026 Crust & Cheese. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
+```
